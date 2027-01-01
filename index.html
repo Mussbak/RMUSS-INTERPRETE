@@ -307,10 +307,19 @@ async function awake(){try{lock=await navigator.wakeLock?.request('screen')}catc
 const cams=()=>({facingMode:face,width:{ideal:640},height:{ideal:480},frameRate:{ideal:24}});
 
 /* ---------- Liaison ---------- */
-function connect(){
+let relay=null;
+async function getRelay(){
+  if(relay||CONFIG.iceServers)return;
+  const a=new AbortController(),k=setTimeout(()=>a.abort(),7000);
+  try{const q=await fetch('/api/turn',{signal:a.signal}),l=await q.json();
+    if(q.ok&&Array.isArray(l)){const ok=l.filter(x=>x&&x.urls);if(ok.length)relay=[{urls:'stun:stun.l.google.com:19302'},...ok]}}catch(e){}
+  clearTimeout(k);
+}
+async function connect(){
   if(host&&!id)id=past?.id||newId();
   status(host?'wait':'link');
-  const o=CONFIG.iceServers?{config:{iceServers:CONFIG.iceServers}}:{};
+  await getRelay();if(ended)return;
+  const ice=CONFIG.iceServers||relay,o=ice?{config:{iceServers:ice}}:{};
   peer=host?new Peer(id,o):new Peer(o);
   peer.on('open',()=>{tries=0;if(!host&&!conn){until=Date.now()+600000;dial()}});
   peer.on('connection',c=>{if(!host)return c.close();if(partner&&partner!==c.peer&&up){c.on('open',()=>{c.send({k:'busy'});setTimeout(()=>c.close(),500)});return}partner=c.peer;wire(c);setTimeout(()=>{if(!up&&conn===c&&!ended)$('st').textContent=t('net')},20000)});
@@ -570,9 +579,9 @@ $('share').onclick=()=>invite(id,()=>$('share').textContent=t('copied'),note);
 $('bye').onclick=async()=>{
   if(recd&&!ended){ // on garde la page ouverte pour pouvoir récupérer la vidéo
     ended=true;setOn(false);mem.set(localStorage,'active','');await recStop();up=false;recUi();status('gone');
-    try{conn?.close()}catch(e){}peer.destroy();rawOff();$('talk').disabled=$('raw').disabled=$('clip').disabled=$('snd').disabled=$('cam').disabled=$('rot').disabled=true;
+    try{conn?.close()}catch(e){}peer?.destroy();rawOff();$('talk').disabled=$('raw').disabled=$('clip').disabled=$('snd').disabled=$('cam').disabled=$('rot').disabled=true;
     stream.getTracks().forEach(x=>x.stop());setMode('');down();return}
-  ended=true;setOn(false);try{conn?.close()}catch(e){}peer.destroy();stream.getTracks().forEach(x=>x.stop());rawT?.stop();mem.set(localStorage,'active','');location.replace(location.href.split('#')[0])};
+  ended=true;setOn(false);try{conn?.close()}catch(e){}peer?.destroy();stream.getTracks().forEach(x=>x.stop());rawT?.stop();mem.set(localStorage,'active','');location.replace(location.href.split('#')[0])};
 
 $('lg').innerHTML=Object.entries(L).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
 $('lg').value=my;$('lg').onchange=()=>{my=$('lg').value;texts()};$('nm').value=mem.get(localStorage,'name')||'';
