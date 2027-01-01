@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>RMUSS Interprète</title>
+<meta name="application-name" content="RMUSS Interprète">
+<meta name="apple-mobile-web-app-title" content="RMUSS">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1d3fb8">
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light;--blue:#1d3fb8;--deep:#12246b;--or:#c2410c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--blue);color:#fff;font:500 16px/1.4 system-ui,sans-serif;overflow:hidden}
+button,input,select{font:inherit}button{border:0;cursor:pointer;min-height:44px;border-radius:14px;padding:0 16px;font-weight:700}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;width:24px;height:24px}
+#lobby{height:100%;overflow:auto;display:grid;align-content:safe center;gap:16px;max-width:460px;margin:auto;padding:24px 20px}
+h1{margin:0 0 8px;font-size:clamp(32px,9vw,46px);line-height:1.05}
+label{display:grid;gap:6px;font-weight:700}
+input,select{width:100%;height:50px;border:0;border-radius:14px;padding:0 14px;background:#fff;color:#111;font-size:17px}
+.go{background:var(--or);color:#fff;min-height:56px;font-size:18px}
+#brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700}#brand img{width:48px;height:48px;border-radius:12px;border:2px solid #fff}
+#book{display:grid;gap:10px;border-top:1px solid #fff6;padding-top:16px}#book h2{margin:0;font-size:22px}#book p{margin:0;font-size:14px}
+#cadd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#cadd button,.ct button{background:var(--deep);color:#fff}
+#cl{display:grid;gap:8px}.ct{display:grid;grid-template-columns:minmax(0,1fr) 48px auto;gap:6px}.ct button{min-height:50px;padding:0 12px;display:grid;place-items:center}
+.ct .cn{background:#fff;color:#111;justify-items:start;text-align:start;overflow-wrap:anywhere;padding:6px 14px}
+.act{display:inline-block;background:none;color:inherit;min-height:40px;padding:0;text-decoration:underline;text-underline-offset:3px;font-size:15px}
+#quick{display:flex;gap:8px;overflow-x:auto;padding:8px 12px 0;background:#fff}#quick button{flex:none;background:var(--blue);color:#fff;font-weight:500}#quick [aria-pressed=true]{background:var(--or);color:#fff}
+#call{height:100%;height:100dvh;display:grid;grid-template-rows:minmax(0,var(--h,46%)) 28px minmax(0,1fr) auto auto auto}
+#stage{position:relative;background:var(--deep);overflow:hidden}
+#far{width:100%;height:100%;object-fit:cover;display:block}
+#me{position:absolute;right:12px;top:12px;width:24%;max-width:150px;aspect-ratio:3/4;object-fit:cover;border-radius:14px;border:2px solid #fff;background:#000}
+#me.mir{transform:scaleX(-1)}
+#cap{color:#fff;text-shadow:0 1px 3px #000;position:absolute;left:12px;right:12px;bottom:12px;margin:0 auto;max-width:640px;background:#000c;border-radius:14px;padding:8px 14px;font-size:21px;font-weight:700;text-align:center;max-height:45%;overflow:auto}
+#grip{background:#fff;touch-action:none;cursor:ns-resize;display:grid;place-items:center;border-bottom:1px solid #ddd}
+#grip::before{content:'';width:56px;height:6px;border-radius:3px;background:#777}#grip:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+#big{position:absolute;left:12px;top:12px;z-index:2;width:48px;height:48px;padding:0;display:grid;place-items:center;background:#000a;color:#fff}
+#big.new::after{content:'';position:absolute;right:-3px;top:-3px;width:16px;height:16px;border-radius:50%;background:var(--or);border:2px solid #fff}
+#recb{position:absolute;left:12px;top:68px;z-index:2;width:48px;height:48px;padding:0;display:grid;place-items:center;background:#000a;color:#fff}
+#recb::before{content:'';width:20px;height:20px;border-radius:50%;background:#ff4d5e}#recb.on::before{border-radius:4px}
+#recl{position:absolute;left:68px;top:12px;z-index:2;max-width:42%;min-height:48px;background:#c4122f;color:#fff;padding:4px 12px;font-size:14px;line-height:1.2}
+#askrec{position:fixed;inset:auto 12px 12px;z-index:4;background:#fff;color:#111;border-radius:18px;padding:16px;display:grid;gap:12px;max-width:460px;margin:auto}
+#askrec p{margin:0;overflow-wrap:anywhere}#askrec div{display:flex;gap:8px}#askrec button{flex:1;background:var(--blue);color:#fff}#askrec .go{background:var(--or);min-height:44px;font-size:16px}
+#me.lg{width:42%;max-width:260px}#me{cursor:pointer}
+#wait{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:12px;padding:16px 28% 16px 20px;text-align:center;background:var(--deep)}
+#chat{overflow:auto;background:#fff;color:#111;padding:12px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;border-radius:16px;padding:8px 12px;overflow-wrap:anywhere;align-self:flex-start;background:var(--blue);color:#fff}
+.m.mine{align-self:flex-end;background:var(--or);color:#fff}
+.m b,.m small{display:block}.m small{font-size:15px}
+.m img,.m video{display:block;max-width:100%;max-height:260px;border-radius:10px}.m a{color:inherit}
+.n{align-self:center;color:#444;font-size:14px;text-align:center}
+#chat{grid-row:3}#quick{grid-row:4}#form{grid-row:5}#ctl{grid-row:6}
+@media(min-width:800px){#chat{grid-row:1}#quick{grid-row:2}#form{grid-row:3}#ctl{grid-row:4}}
+#form{display:grid;grid-template-columns:44px 44px minmax(0,1fr) auto;gap:8px;padding:8px 12px;background:#fff}
+#form input{border:2px solid #777;height:48px}#form button{background:var(--blue);color:#fff;padding:0 12px;display:grid;place-items:center}#form .go{min-height:48px;background:var(--or);font-size:16px}
+#ctl{display:flex;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));justify-content:center}
+#ctl button{background:var(--deep);color:#fff;height:56px;flex:0 0 50px;padding:0;display:grid;place-items:center}
+#ctl #talk{flex:1 1 auto;max-width:300px;display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#111;padding:0 8px;line-height:1.1}
+#ctl .on,#ctl #talk.on{background:#c4122f;color:#fff}#ctl .off{background:#fff;color:#111}#ctl #bye{background:#c4122f}
+@media(min-width:800px){#call{grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);grid-template-rows:minmax(0,1fr) auto auto auto}#stage{grid-row:1/4;grid-column:1}#chat,#quick,#form{grid-column:2}#ctl{grid-column:1/3}#grip{display:none}}
+#far{touch-action:none;cursor:pointer}#me{touch-action:none}
+#flo{position:absolute;left:68px;top:12px;z-index:2;width:48px;height:48px;padding:0;display:grid;place-items:center;background:#000a;color:#fff}
+#recl{left:12px;top:124px}
+#rsz{position:absolute;right:0;bottom:0;z-index:3;width:48px;height:48px;padding:0;background:none;touch-action:none;cursor:nwse-resize;display:none}
+#rsz::after{content:'';position:absolute;right:6px;bottom:6px;width:22px;height:22px;border:solid #fff;border-width:0 5px 5px 0;border-radius:0 0 10px 0;filter:drop-shadow(0 0 2px #000)}
+#call.full{display:block;position:relative;background:#000}
+#call.full :is(#grip,#chat,#form,#quick){display:none}
+#call.full #stage{position:absolute;inset:0;background:#000}
+#call.full #ctl{position:absolute;left:0;right:0;bottom:0;z-index:3;background:linear-gradient(#0000,#000b);padding-top:28px;transition:opacity .25s}
+#call.full #cap{bottom:calc(104px + env(safe-area-inset-bottom));transition:bottom .25s}
+#call.full :is(#big,#flo,#recb){transition:opacity .25s}
+#call.full.calm :is(#ctl,#big,#flo,#recb):not(:focus-visible):not(:has(:focus-visible)){opacity:0;pointer-events:none}
+#call.full.calm #cap{bottom:calc(20px + env(safe-area-inset-bottom))}
+#call.float{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto auto}
+#call.float #grip{display:none}#call.float #chat{grid-area:1/1}#call.float #quick{grid-area:2/1}#call.float #form{grid-area:3/1}#call.float #ctl{grid-area:4/1}
+#call.float #stage{position:fixed;z-index:4;border-radius:18px;border:2px solid #fff;box-shadow:0 6px 24px #0008;left:var(--x);top:var(--y);width:var(--w);height:var(--t)}
+#call.float #far{cursor:move}#call.float #rsz{display:block}#call.float :is(#cap,#recb){display:none}
+#call.float #big{left:4px;top:4px}#call.float #flo{left:4px;top:54px}#call.float :is(#big,#flo){width:44px;height:44px}#call.float #recl{left:4px;top:auto;bottom:4px;max-width:calc(100% - 52px);font-size:13px;min-height:36px}
+#call.float #wait{padding:12px 8px 12px 52px;font-size:14px}#call.float #wait .go{padding:0 10px;font-size:14px}
+#askrec{z-index:6}
+#wait:not([hidden])~#me{width:24%;max-width:150px}
+#call.float #diag{display:none}
+</style>
+</head>
+<body>
+<main id="lobby">
+<div id="brand"><img alt="" src="data:image/png;base64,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">RMUSS Interprète</div>
+<h1 data-t="title"></h1>
+<label><span data-t="name"></span><input id="nm" maxlength="40" autocomplete="given-name"></label>
+<label><span data-t="lang"></span><select id="lg"></select></label>
+<button class="go" id="join"></button>
+<p id="err" role="alert" style="margin:0"></p>
+<button id="inst" data-t="inst" style="background:#fff;color:#12246b" hidden></button>
+<p id="instios" data-t="instios" style="margin:0;font-size:15px" hidden></p>
+<section id="book"><h2 data-t="contacts"></h2><div id="cl"></div><form id="cadd"><input id="cn" maxlength="40" autocomplete="off"><button data-t="add"></button></form><p data-t="chint"></p></section>
+<p data-t="privacy" style="font-size:14px;margin:0"></p>
+<p id="ver" style="font-size:14px;margin:0"></p>
+</main>
+<main id="call" hidden>
+<section id="stage"><video id="far" autoplay playsinline></video>
+<button id="big" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+<button id="recb" hidden></button><button id="recl" hidden></button>
+<button id="flo" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><rect x="11" y="11" width="7" height="6" rx="1.5" fill="currentColor"/></svg></button><button id="rsz"></button>
+<div id="wait"><b id="st" role="status"></b><button class="go" id="share"></button><button class="go" id="again" hidden></button><small id="diag" style="font-size:13px;font-weight:500;overflow-wrap:anywhere;user-select:text"></small></div>
+<video id="me" class="mir" autoplay playsinline muted></video><p id="cap" dir="auto" hidden></p></section>
+<div id="grip" role="separator" aria-orientation="horizontal" tabindex="0" aria-valuemin="20" aria-valuemax="75"></div>
+<div id="askrec" role="alertdialog" aria-labelledby="askt" hidden><p id="askt"></p><div><button id="askn"></button><button id="asky" class="go"></button></div></div>
+<section id="chat" aria-live="polite"></section>
+<div id="quick" hidden></div>
+<form id="form"><button type="button" id="qb" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-5 4v-4H4zM8 9h8M8 12h5"/></svg></button><button type="button" id="clip"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M4 18l6-5 4 3 3-3 4 4"/></svg></button><input id="tx" autocomplete="off" maxlength="1500" dir="auto"><button class="go" id="snd"></button></form>
+<nav id="ctl">
+<button id="cam"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M15 11l6-4v10l-6-4"/></svg></button>
+<button id="rot"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 14-4l2 2M20 4v5h-5M20 13a8 8 0 0 1-14 4l-2-2M4 20v-5h5"/></svg></button>
+<button id="talk"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span></span></button>
+<button id="raw"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></button>
+<button id="bye"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</nav>
+<input type="file" id="file" accept="image/*,video/*" hidden>
+</main>
+
+<script src="https://unpkg.com/peerjs@1.5.3/dist/peerjs.min.js"></script>
+<script>
+{
+/* ---------- Réglages facultatifs ---------- */
+const CONFIG={
+  email:'',        // une adresse e-mail relève la limite quotidienne de traduction de MyMemory
+  iceServers:null  // serveur relais (TURN), ex. [{urls:'turn:...',username:'...',credential:'...'}]
+};
+const MAX=200*1024*1024;
+/* langue: [nom, code vocal] */
+const L={fr:['Français','fr-FR'],en:['English','en-US'],es:['Español','es-ES'],pt:['Português','pt-BR'],ar:['العربية','ar-SA'],de:['Deutsch','de-DE'],it:['Italiano','it-IT'],nl:['Nederlands','nl-NL'],zh:['中文','zh-CN'],ja:['日本語','ja-JP'],ko:['한국어','ko-KR'],hi:['हिन्दी','hi-IN'],ru:['Русский','ru-RU'],uk:['Українська','uk-UA'],pl:['Polski','pl-PL'],ro:['Română','ro-RO'],tr:['Türkçe','tr-TR'],vi:['Tiếng Việt','vi-VN'],id:['Bahasa Indonesia','id-ID'],th:['ไทย','th-TH'],el:['Ελληνικά','el-GR'],sw:['Kiswahili','sw-KE']};
+const T={
+fr:{away:"Votre correspondant n'est pas sur la page de l'appel. Demandez-lui de l'ouvrir et de la garder à l'écran. Nouvel essai en cours…",net:"Vous êtes connectés tous les deux, mais un réseau bloque la liaison. Mettez les deux téléphones sur le même Wi-Fi, ou changez de réseau. Nouvel essai en cours…",srv:"Le service d'appel ne répond pas. Vérifiez votre connexion Internet. Nouvel essai en cours…",inst:"Installer l'application",instios:"Pour installer : touchez Partager dans Safari, puis « Sur l'écran d'accueil ».",flo:"Vidéo flottante, à déplacer",rsz:"Changer la taille",contacts:"Mes contacts",cname:"Nom du contact",add:"Ajouter",chint:"Chaque contact garde toujours le même lien. Ne le donnez qu'à cette personne.",callc:"Appeler",del:"Supprimer",sure:"Confirmer ?",fix:"Corriger",hearit:"Réécouter",slow:"Voix lente",quick:"Phrases prêtes",rec:"Enregistrer l'appel",recask:"souhaite enregistrer l'appel (images, sous-titres et voix réelles). Acceptez-vous ?",yes:"Accepter",no:"Refuser",recwait:"Demande envoyée, en attente de l'accord de votre correspondant…",recno:"Enregistrement refusé.",recon:"Enregistrement en cours",recstop:"Arrêter l'enregistrement",recok:"Enregistrement terminé. Gardez-le avec « Enregistrer » avant de quitter la page.",recbad:"L'enregistrement n'est pas possible dans ce navigateur.",size:'Agrandir ou réduire la vidéo',resume:"Reprendre l'appel",title:'Parlez-vous, chacun dans sa langue',name:'Votre prénom',lang:'Votre langue',create:"Créer l'appel",join:"Rejoindre l'appel",privacy:'Le texte de vos échanges passe par le service de traduction MyMemory. Évitez les informations confidentielles.',wait:"Envoyez l'invitation à votre correspondant",invite:"Envoyer l'invitation",copied:'Lien copié',link:'Connexion…',gone:'Votre correspondant est parti ou la connexion est coupée.',again:'Rappeler',nolink:"Connexion impossible. Le lien est peut-être fermé, ou l'un des réseaux bloque les appels.",busy:'Cet appel est déjà occupé.',write:'Écrire un message',send:'Envoyer',talk:'Parler',listen:'Je vous écoute',raw:'Voix réelle, sans traduction',cam:'Caméra',rot:'Changer de caméra',bye:'Raccrocher',file:'Envoyer une photo ou une vidéo',nomic:"La voix n'est pas disponible dans ce navigateur. Utilisez Chrome ou Safari, ou écrivez.",nocam:"Caméra indisponible. L'appel continue sans votre image.",notr:'non traduit',big:'Fichier trop lourd (200 Mo maximum).',save:'Enregistrer',https:"Ouvrez cette page depuis un site en https, pas depuis un fichier.",lib:'Chargement impossible. Vérifiez votre connexion.'},
+en:{away:"The other person is not on the call page. Ask them to open it and keep it on screen. Trying again…",net:"You are both here, but a network is blocking the link. Put both phones on the same Wi-Fi, or change network. Trying again…",srv:"The call service is not answering. Check your Internet connection. Trying again…",inst:"Install the app",instios:"To install: tap Share in Safari, then “Add to Home Screen”.",flo:"Floating video, movable",rsz:"Change the size",contacts:"My contacts",cname:"Contact name",add:"Add",chint:"Each contact always keeps the same link. Give it only to that person.",callc:"Call",del:"Delete",sure:"Confirm?",fix:"Correct",hearit:"Listen again",slow:"Slow voice",quick:"Ready phrases",rec:"Record the call",recask:"would like to record the call (video, subtitles and real voices). Do you agree?",yes:"Accept",no:"Decline",recwait:"Request sent, waiting for the other person to agree…",recno:"Recording declined.",recon:"Recording",recstop:"Stop recording",recok:"Recording finished. Keep it with “Save” before leaving the page.",recbad:"Recording is not possible in this browser.",size:'Enlarge or shrink the video',resume:'Resume the call',title:'Talk, each in your own language',name:'Your first name',lang:'Your language',create:'Create the call',join:'Join the call',privacy:'The text of your conversation goes through the MyMemory translation service. Avoid confidential information.',wait:'Send the invitation to the other person',invite:'Send the invitation',copied:'Link copied',link:'Connecting…',gone:'The other person left or the connection dropped.',again:'Call again',nolink:'Could not connect. The link may be closed, or one of the networks blocks calls.',busy:'This call is already in use.',write:'Write a message',send:'Send',talk:'Speak',listen:'Listening',raw:'Real voice, no translation',cam:'Camera',rot:'Switch camera',bye:'Hang up',file:'Send a photo or video',nomic:'Voice is not available in this browser. Use Chrome or Safari, or type.',nocam:'Camera unavailable. The call continues without your picture.',notr:'not translated',big:'File too large (200 MB maximum).',save:'Save',https:'Open this page from an https site, not from a file.',lib:'Could not load. Check your connection.'},
+es:{away:"La otra persona no está en la página de la llamada. Pídale que la abra y la mantenga en pantalla. Reintentando…",net:"Los dos están conectados, pero una red bloquea el enlace. Usen el mismo wifi o cambien de red. Reintentando…",srv:"El servicio de llamadas no responde. Compruebe su conexión a Internet. Reintentando…",inst:"Instalar la aplicación",instios:"Para instalar: toque Compartir en Safari y luego «Añadir a pantalla de inicio».",flo:"Vídeo flotante, movible",rsz:"Cambiar el tamaño",contacts:"Mis contactos",cname:"Nombre del contacto",add:"Añadir",chint:"Cada contacto conserva siempre el mismo enlace. Déselo solo a esa persona.",callc:"Llamar",del:"Eliminar",sure:"¿Confirmar?",fix:"Corregir",hearit:"Volver a escuchar",slow:"Voz lenta",quick:"Frases listas",rec:"Grabar la llamada",recask:"quiere grabar la llamada (imagen, subtítulos y voces reales). ¿Acepta?",yes:"Aceptar",no:"Rechazar",recwait:"Solicitud enviada, esperando el acuerdo de la otra persona…",recno:"Grabación rechazada.",recon:"Grabando",recstop:"Detener la grabación",recok:"Grabación terminada. Consérvela con «Guardar» antes de salir de la página.",recbad:"No se puede grabar en este navegador.",size:'Ampliar o reducir el vídeo',resume:'Reanudar la llamada',title:'Hablen, cada uno en su idioma',name:'Su nombre',lang:'Su idioma',create:'Crear la llamada',join:'Unirse a la llamada',privacy:'El texto de la conversación pasa por el servicio de traducción MyMemory. Evite la información confidencial.',wait:'Envíe la invitación a la otra persona',invite:'Enviar la invitación',copied:'Enlace copiado',link:'Conectando…',gone:'La otra persona salió o se cortó la conexión.',again:'Volver a llamar',nolink:'No se pudo conectar. El enlace puede estar cerrado o una de las redes bloquea las llamadas.',busy:'Esta llamada ya está ocupada.',write:'Escribir un mensaje',send:'Enviar',talk:'Hablar',listen:'Escuchando',raw:'Voz real, sin traducción',cam:'Cámara',rot:'Cambiar de cámara',bye:'Colgar',file:'Enviar una foto o un vídeo',nomic:'La voz no está disponible en este navegador. Use Chrome o Safari, o escriba.',nocam:'Cámara no disponible. La llamada sigue sin su imagen.',notr:'sin traducir',big:'Archivo demasiado grande (200 MB máximo).',save:'Guardar',https:'Abra esta página desde un sitio https, no desde un archivo.',lib:'No se pudo cargar. Compruebe su conexión.'},
+pt:{away:"A outra pessoa não está na página da chamada. Peça que a abra e a mantenha na tela. Tentando de novo…",net:"Vocês dois estão conectados, mas uma rede bloqueia a ligação. Usem o mesmo Wi-Fi ou troquem de rede. Tentando de novo…",srv:"O serviço de chamadas não responde. Verifique sua conexão com a Internet. Tentando de novo…",inst:"Instalar o aplicativo",instios:"Para instalar: toque em Compartilhar no Safari e depois em “Adicionar à Tela de Início”.",flo:"Vídeo flutuante, móvel",rsz:"Mudar o tamanho",contacts:"Meus contatos",cname:"Nome do contato",add:"Adicionar",chint:"Cada contato mantém sempre o mesmo link. Dê-o apenas a essa pessoa.",callc:"Ligar",del:"Excluir",sure:"Confirmar?",fix:"Corrigir",hearit:"Ouvir de novo",slow:"Voz lenta",quick:"Frases prontas",rec:"Gravar a chamada",recask:"deseja gravar a chamada (imagem, legendas e vozes reais). Você aceita?",yes:"Aceitar",no:"Recusar",recwait:"Pedido enviado, aguardando o acordo da outra pessoa…",recno:"Gravação recusada.",recon:"Gravando",recstop:"Parar a gravação",recok:"Gravação concluída. Guarde-a com “Salvar” antes de sair da página.",recbad:"Não é possível gravar neste navegador.",size:'Aumentar ou diminuir o vídeo',resume:'Retomar a chamada',title:'Conversem, cada um na sua língua',name:'Seu nome',lang:'Sua língua',create:'Criar a chamada',join:'Entrar na chamada',privacy:'O texto da conversa passa pelo serviço de tradução MyMemory. Evite informações confidenciais.',wait:'Envie o convite à outra pessoa',invite:'Enviar o convite',copied:'Link copiado',link:'Conectando…',gone:'A outra pessoa saiu ou a conexão caiu.',again:'Ligar de novo',nolink:'Não foi possível conectar. O link pode estar fechado ou uma das redes bloqueia chamadas.',busy:'Esta chamada já está ocupada.',write:'Escrever uma mensagem',send:'Enviar',talk:'Falar',listen:'Ouvindo',raw:'Voz real, sem tradução',cam:'Câmera',rot:'Trocar de câmera',bye:'Desligar',file:'Enviar uma foto ou um vídeo',nomic:'A voz não está disponível neste navegador. Use Chrome ou Safari, ou escreva.',nocam:'Câmera indisponível. A chamada continua sem a sua imagem.',notr:'não traduzido',big:'Arquivo grande demais (máximo 200 MB).',save:'Salvar',https:'Abra esta página em um site https, não a partir de um arquivo.',lib:'Não foi possível carregar. Verifique sua conexão.'},
+ru:{away:"Собеседника нет на странице звонка. Попросите открыть её и не закрывать. Пробуем снова…",net:"Вы оба на связи, но одна из сетей блокирует соединение. Подключитесь к одному Wi-Fi или смените сеть. Пробуем снова…",srv:"Сервис звонков не отвечает. Проверьте подключение к интернету. Пробуем снова…",inst:"Установить приложение",instios:"Чтобы установить: в Safari нажмите «Поделиться», затем «На экран „Домой“».",flo:"Плавающее видео",rsz:"Изменить размер",contacts:"Мои контакты",cname:"Имя контакта",add:"Добавить",chint:"У каждого контакта всегда одна и та же ссылка. Давайте её только этому человеку.",callc:"Позвонить",del:"Удалить",sure:"Точно?",fix:"Исправить",hearit:"Прослушать снова",slow:"Медленный голос",quick:"Готовые фразы",rec:"Записать звонок",recask:"хочет записать звонок (видео, субтитры и настоящие голоса). Вы согласны?",yes:"Разрешить",no:"Отказать",recwait:"Запрос отправлен, ждём согласия собеседника…",recno:"В записи отказано.",recon:"Идёт запись",recstop:"Остановить запись",recok:"Запись завершена. Нажмите «Сохранить», прежде чем закрыть страницу.",recbad:"Запись в этом браузере невозможна.",size:'Увеличить или уменьшить видео',resume:'Вернуться к звонку',title:'Говорите каждый на своём языке',name:'Ваше имя',lang:'Ваш язык',create:'Создать звонок',join:'Присоединиться к звонку',privacy:'Текст разговора проходит через сервис перевода MyMemory. Не сообщайте конфиденциальную информацию.',wait:'Отправьте приглашение собеседнику',invite:'Отправить приглашение',copied:'Ссылка скопирована',link:'Соединение…',gone:'Собеседник вышел или связь прервалась.',again:'Позвонить снова',nolink:'Не удалось соединиться. Возможно, ссылка больше не действует или одна из сетей блокирует звонки.',busy:'Этот звонок уже занят.',write:'Написать сообщение',send:'Отправить',talk:'Говорить',listen:'Слушаю',raw:'Настоящий голос, без перевода',cam:'Камера',rot:'Сменить камеру',bye:'Завершить',file:'Отправить фото или видео',nomic:'Голосовой ввод недоступен в этом браузере. Откройте Chrome или Safari либо пишите текстом.',nocam:'Камера недоступна. Звонок продолжится без вашего изображения.',notr:'без перевода',big:'Файл слишком большой (максимум 200 МБ).',save:'Сохранить',https:'Откройте эту страницу на сайте https, а не из файла.',lib:'Не удалось загрузить. Проверьте подключение.'},
+ar:{away:"الشخص الآخر ليس في صفحة المكالمة. اطلب منه فتحها وإبقاءها على الشاشة. جارٍ إعادة المحاولة…",net:"أنتما متصلان، لكن إحدى الشبكات تمنع الربط. استخدما شبكة Wi-Fi نفسها أو غيّرا الشبكة. جارٍ إعادة المحاولة…",srv:"خدمة المكالمات لا تستجيب. تحقّق من اتصالك بالإنترنت. جارٍ إعادة المحاولة…",inst:"تثبيت التطبيق",instios:"للتثبيت: اضغط على مشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية».",flo:"فيديو عائم قابل للتحريك",rsz:"تغيير الحجم",contacts:"جهات الاتصال",cname:"اسم جهة الاتصال",add:"إضافة",chint:"تحتفظ كل جهة اتصال بالرابط نفسه دائمًا. لا تعطه إلا لذلك الشخص.",callc:"اتصال",del:"حذف",sure:"تأكيد؟",fix:"تصحيح",hearit:"إعادة الاستماع",slow:"صوت بطيء",quick:"عبارات جاهزة",rec:"تسجيل المكالمة",recask:"يطلب تسجيل المكالمة (الصورة والترجمة النصية والأصوات الحقيقية). هل توافق؟",yes:"موافقة",no:"رفض",recwait:"أُرسل الطلب، في انتظار موافقة الشخص الآخر…",recno:"رُفض التسجيل.",recon:"جارٍ التسجيل",recstop:"إيقاف التسجيل",recok:"انتهى التسجيل. احتفظ به عبر «حفظ» قبل مغادرة الصفحة.",recbad:"التسجيل غير ممكن في هذا المتصفح.",size:'تكبير الفيديو أو تصغيره',resume:'العودة إلى المكالمة',title:'تحدّثا، كلٌّ بلغته',name:'اسمك',lang:'لغتك',create:'إنشاء المكالمة',join:'الانضمام إلى المكالمة',privacy:'يمرّ نص محادثتكما عبر خدمة الترجمة MyMemory. تجنّب المعلومات السرية.',wait:'أرسل الدعوة إلى الشخص الآخر',invite:'إرسال الدعوة',copied:'تم نسخ الرابط',link:'جارٍ الاتصال…',gone:'غادر الشخص الآخر أو انقطع الاتصال.',again:'إعادة الاتصال',nolink:'تعذّر الاتصال. قد يكون الرابط مغلقًا أو أن إحدى الشبكات تمنع المكالمات.',busy:'هذه المكالمة مشغولة.',write:'اكتب رسالة',send:'إرسال',talk:'تحدّث',listen:'أستمع إليك',raw:'الصوت الحقيقي دون ترجمة',cam:'الكاميرا',rot:'تبديل الكاميرا',bye:'إنهاء المكالمة',file:'إرسال صورة أو فيديو',nomic:'الصوت غير متاح في هذا المتصفح. استخدم Chrome أو Safari، أو اكتب.',nocam:'الكاميرا غير متاحة. تستمر المكالمة دون صورتك.',notr:'غير مترجم',big:'الملف كبير جدًا (الحد الأقصى 200 ميغابايت).',save:'حفظ',https:'افتح هذه الصفحة من موقع https وليس من ملف.',lib:'تعذّر التحميل. تحقّق من اتصالك.'}
+};
+const P={fr:["Bonjour !", "Pouvez-vous répéter ?", "Je vous entends mal.", "Parlez plus lentement, s'il vous plaît.", "Merci beaucoup !", "Au revoir, à bientôt !"],
+en:["Hello!", "Could you repeat that?", "I can't hear you well.", "Please speak more slowly.", "Thank you very much!", "Goodbye, see you soon!"],
+es:["¡Hola!", "¿Puede repetir?", "No le oigo bien.", "Hable más despacio, por favor.", "¡Muchas gracias!", "¡Adiós, hasta pronto!"],
+pt:["Olá!", "Pode repetir?", "Não estou ouvindo bem.", "Fale mais devagar, por favor.", "Muito obrigado!", "Tchau, até logo!"],
+ar:["مرحبًا!", "هل يمكنك التكرار؟", "لا أسمعك جيدًا.", "تحدّث ببطء أكثر من فضلك.", "شكرًا جزيلًا!", "مع السلامة، إلى اللقاء!"],
+de:["Hallo!", "Können Sie das wiederholen?", "Ich höre Sie schlecht.", "Bitte sprechen Sie langsamer.", "Vielen Dank!", "Auf Wiedersehen, bis bald!"],
+it:["Buongiorno!", "Può ripetere?", "La sento male.", "Parli più lentamente, per favore.", "Grazie mille!", "Arrivederci, a presto!"],
+nl:["Hallo!", "Kunt u dat herhalen?", "Ik hoor u slecht.", "Spreek alstublieft langzamer.", "Hartelijk dank!", "Tot ziens, tot gauw!"],
+zh:["你好！", "请再说一遍，好吗？", "我听不清楚。", "请说慢一点。", "非常感谢！", "再见，回头见！"],
+ja:["こんにちは！", "もう一度言っていただけますか？", "よく聞こえません。", "もう少しゆっくり話してください。", "どうもありがとうございます！", "さようなら、またね！"],
+ko:["안녕하세요!", "다시 말씀해 주시겠어요?", "잘 안 들려요.", "조금 더 천천히 말씀해 주세요.", "정말 감사합니다!", "안녕히 계세요, 또 만나요!"],
+hi:["नमस्ते!", "क्या आप दोहरा सकते हैं?", "आपकी आवाज़ ठीक से नहीं आ रही।", "कृपया थोड़ा धीरे बोलिए।", "बहुत धन्यवाद!", "अलविदा, जल्द मिलेंगे!"],
+ru:["Здравствуйте!", "Повторите, пожалуйста.", "Я вас плохо слышу.", "Говорите, пожалуйста, медленнее.", "Большое спасибо!", "До свидания, до скорого!"],
+uk:["Вітаю!", "Повторіть, будь ласка.", "Я вас погано чую.", "Говоріть, будь ласка, повільніше.", "Дуже дякую!", "До побачення, до зустрічі!"],
+pl:["Dzień dobry!", "Czy można powtórzyć?", "Słabo słyszę.", "Proszę mówić wolniej.", "Dziękuję bardzo!", "Do widzenia, do zobaczenia wkrótce!"],
+ro:["Bună ziua!", "Puteți repeta?", "Nu vă aud bine.", "Vorbiți mai rar, vă rog.", "Vă mulțumesc mult!", "La revedere, pe curând!"],
+tr:["Merhaba!", "Tekrar eder misiniz?", "Sizi iyi duyamıyorum.", "Lütfen daha yavaş konuşun.", "Çok teşekkür ederim!", "Hoşça kalın, görüşmek üzere!"],
+vi:["Xin chào!", "Bạn có thể nhắc lại không?", "Tôi nghe không rõ.", "Xin hãy nói chậm hơn.", "Cảm ơn rất nhiều!", "Tạm biệt, hẹn sớm gặp lại!"],
+id:["Halo!", "Bisa diulangi?", "Suara Anda kurang jelas.", "Tolong bicara lebih pelan.", "Terima kasih banyak!", "Sampai jumpa lagi!"],
+th:["สวัสดี!", "ช่วยพูดอีกครั้งได้ไหม?", "ฉันได้ยินไม่ค่อยชัด", "กรุณาพูดช้าลงหน่อย", "ขอบคุณมาก!", "ลาก่อน แล้วพบกันใหม่!"],
+el:["Γεια σας!", "Μπορείτε να επαναλάβετε;", "Δεν σας ακούω καλά.", "Μιλήστε πιο αργά, παρακαλώ.", "Ευχαριστώ πολύ!", "Αντίο, τα λέμε σύντομα!"],
+sw:["Habari!", "Unaweza kurudia?", "Sikusikii vizuri.", "Tafadhali zungumza polepole zaidi.", "Asante sana!", "Kwaheri, tutaonana hivi karibuni!"]};
+const $=i=>document.getElementById(i),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const mem={get(s,k){try{return s.getItem(k)}catch(e){return null}},set(s,k,v){try{s.setItem(k,v)}catch(e){}}};
+const roomId=/^itp-[a-z0-9]{16,}$/.test(location.hash.slice(1))?location.hash.slice(1):'';
+const host=!roomId;
+// appel en cours, gardé pour revenir au même après un rechargement
+let past=null;try{past=JSON.parse(mem.get(localStorage,'active')||'null')}catch(e){}
+if(!past||past.host!==host||(roomId&&past.id!==roomId)||!/^itp-[a-z0-9]{16,}$/.test(past.id)||Date.now()-past.t>12*3600e3)past=null;
+const keep=()=>mem.set(localStorage,'active',JSON.stringify({id,host,t:Date.now()}));
+let my=mem.get(localStorage,'lang')||(navigator.language||'fr').slice(0,2);if(!L[my])my='en';
+let id=roomId,peer=null,conn=null,call=null,partner=null,other={name:'',lang:''},stream=null,quiet=null,rawT=null,face='user',seen=0,up=false,lastTry=0;
+const t=k=>(T[my]||T.en)[k];
+let fixing=null,slow=mem.get(localStorage,'slow')==='1';
+
+/* ---------- Contacts : un lien fixe par personne ---------- */
+let people=[];try{people=(JSON.parse(mem.get(localStorage,'contacts')||'[]')||[]).filter(c=>c&&/^itp-[a-z0-9]{16,}$/.test(c.id))}catch(e){}
+const newId=()=>'itp-'+[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');
+function book(){
+  $('book').hidden=!host;
+  $('cl').replaceChildren(...people.map(c=>{
+    const d=document.createElement('div'),a=document.createElement('button'),l=document.createElement('button'),x=document.createElement('button');
+    d.className='ct';a.className='cn';a.textContent=c.name;a.setAttribute('aria-label',t('callc')+' '+c.name);
+    a.onclick=()=>{past=null;id=c.id;$('join').click()};
+    l.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg>';l.title=t('invite');l.setAttribute('aria-label',t('invite')+' '+c.name);l.onclick=()=>invite(c.id,()=>$('err').textContent=t('copied'),u=>$('err').textContent=u);
+    x.textContent='✕';x.setAttribute('aria-label',t('del')+' '+c.name);
+    x.onclick=()=>{if(!x.dataset.ok){x.dataset.ok=1;x.textContent=t('sure');setTimeout(()=>{delete x.dataset.ok;x.textContent='✕'},4000);return}people=people.filter(p=>p!==c);mem.set(localStorage,'contacts',JSON.stringify(people));book()};
+    d.append(a,l,x);return d}));
+}
+$('cadd').onsubmit=e=>{e.preventDefault();const n=$('cn').value.trim();if(!n)return;$('cn').value='';people.push({name:n,id:newId()});mem.set(localStorage,'contacts',JSON.stringify(people));book()};
+async function invite(i,ok,ko){
+  const url=location.href.split('#')[0]+'#'+i;
+  try{if(navigator.share){await navigator.share({title:'RMUSS Interprète',url});return}}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(url);ok()}catch(e){ko(url)}
+}
+
+/* ---------- Phrases prêtes et voix lente ---------- */
+function phrases(){
+  const b=(s,f)=>{const x=document.createElement('button');x.type='button';x.textContent=s;x.dir='auto';x.onclick=f;return x};
+  const v=b(t('slow'),()=>{slow=!slow;mem.set(localStorage,'slow',slow?'1':'0');v.setAttribute('aria-pressed',slow)});v.setAttribute('aria-pressed',slow);
+  $('quick').replaceChildren(v,...P[my].map((s,i)=>b(s,()=>say(s,P[other.lang||my][i]))));
+}
+$('qb').onclick=()=>{const h=$('quick').hidden=!$('quick').hidden;$('qb').setAttribute('aria-expanded',!h);down()};
+const act=(k,f)=>{const x=document.createElement('button');x.type='button';x.className='act';x.textContent=t(k);x.onclick=f;return x};
+
+function texts(){
+  document.documentElement.lang=T[my]?my:'en';document.documentElement.dir=my==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  $('join').textContent=t(past?'resume':host?'create':'join');$('share').textContent=t('invite');$('again').textContent=t('again');
+  $('tx').placeholder=t('write');$('tx').setAttribute('aria-label',t('write'));$('snd').textContent=t(fixing?'fix':'send');$('cn').placeholder=t('cname');$('cn').setAttribute('aria-label',t('cname'));book();phrases();
+  $('talk').lastElementChild.textContent=t(on?'listen':'talk');
+  for(const [i,k] of [['clip','file'],['cam','cam'],['rot','rot'],['raw','raw'],['bye','bye'],['big','size'],['grip','size'],['qb','quick'],['flo','flo'],['rsz','rsz'],['recb',recd?'recstop':'rec']]){$(i).setAttribute('aria-label',t(k));$(i).title=t(k)}
+}
+function status(k,again=false){$('wait').hidden=!k;$('st').textContent=k?t(k):'';$('share').hidden=k!=='wait';$('again').hidden=!again}
+function row(mine){const d=document.createElement('div');d.className='m'+(mine?' mine':'');if(!mine&&$('call').classList.contains('full'))$('big').classList.add('new');$('chat').append(d);return d}
+function note(s){const d=document.createElement('div');d.className='n';d.textContent=s;$('chat').append(d);down()}
+const down=()=>$('chat').scrollTop=$('chat').scrollHeight;
+
+/* ---------- Taille de la vidéo ---------- */
+let high=46;
+function size(x){high=Math.max(20,Math.min(75,x));$('call').style.setProperty('--h',high+'%');$('grip').setAttribute('aria-valuenow',Math.round(high))}
+size(parseFloat(mem.get(localStorage,'high'))||46);
+const keepSize=()=>mem.set(localStorage,'high',high);
+$('grip').onpointerdown=e=>{e.preventDefault();$('grip').setPointerCapture(e.pointerId)};
+$('grip').onpointermove=e=>{if(!$('grip').hasPointerCapture(e.pointerId))return;const b=$('call').getBoundingClientRect();size((e.clientY-14-b.top)/b.height*100)};
+$('grip').onpointerup=()=>{keepSize();down()};
+$('grip').onkeydown=e=>{const d={ArrowUp:-5,ArrowDown:5}[e.key];if(d){e.preventDefault();size(high+d);keepSize()}};
+let mode='',box={x:0,y:0,w:0,h:0},calm=0;
+function setMode(m){
+  const was=mode;mode=m;const c=$('call');
+  c.classList.toggle('full',m==='full');c.classList.toggle('float',m==='float');c.classList.remove('calm');
+  $('big').setAttribute('aria-pressed',m==='full');$('flo').setAttribute('aria-pressed',m==='float');
+  if(m!=='full'){$('big').classList.remove('new');if(was==='full'&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+  if(m==='full'){try{document.documentElement.requestFullscreen?.({navigationUI:'hide'})?.catch(()=>{})}catch(e){}wake()}
+  if(m==='float'){if(!box.w){const q=JSON.parse(mem.get(localStorage,'box')||'null');box=q&&q.w?q:{w:Math.min(230,innerWidth*.56),h:Math.min(300,innerHeight*.4),x:innerWidth,y:12}}place()}
+  putMe();if(m!=='full')down();
+}
+// en plein écran, les boutons s'effacent ; toucher la vidéo les rappelle
+function wake(){clearTimeout(calm);$('call').classList.remove('calm');if(mode==='full')calm=setTimeout(()=>$('call').classList.add('calm'),4000)}
+$('ctl').addEventListener('pointerdown',wake);
+$('big').onclick=()=>setMode(mode==='full'?'':'full');
+$('flo').onclick=()=>setMode(mode==='float'?'':'float');
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&mode==='full')setMode('')});
+const lim=(v,a,b)=>Math.max(a,Math.min(Math.max(a,b),v));
+function place(){
+  box.w=lim(box.w,150,innerWidth);box.h=lim(box.h,150,innerHeight);box.x=lim(box.x,0,innerWidth-box.w);box.y=lim(box.y,0,innerHeight-box.h);
+  for(const [k,v] of [['--x',box.x],['--y',box.y],['--w',box.w],['--t',box.h]])$('stage').style.setProperty(k,v+'px');
+}
+// glisser d'un doigt, pincer à deux doigts
+function drag(e,on){
+  const P=new Map();let st=null;
+  const begin=()=>{const a=[...P.values()];st={a,d:a[1]?Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y):0,o:on.start?.()}};
+  let moved=false;
+  e.addEventListener('pointerdown',v=>{if(v.button)return;e.setPointerCapture(v.pointerId);if(!P.size)moved=false;P.set(v.pointerId,{x:v.clientX,y:v.clientY});begin()});
+  e.addEventListener('pointermove',v=>{if(!P.has(v.pointerId)||!st)return;P.set(v.pointerId,{x:v.clientX,y:v.clientY});const a=[...P.values()],dx=a[0].x-st.a[0].x,dy=a[0].y-st.a[0].y;
+    if(!moved&&Math.hypot(dx,dy)<8&&!a[1])return;moved=true;
+    if(a[1]&&st.d)on.pinch?.(st.o,Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)/st.d);else on.move?.(st.o,dx,dy)});
+  const end=v=>{if(!P.delete(v.pointerId))return;if(P.size){begin();return}if(v.type==='pointerup'&&!moved)on.tap?.();else on.end?.()};
+  e.addEventListener('pointerup',end);e.addEventListener('pointercancel',end);
+}
+const keepBox=()=>mem.set(localStorage,'box',JSON.stringify(box));
+const moveBox={start:()=>({...box}),end:()=>{if(mode==='float')keepBox()},
+  move:(o,dx,dy)=>{if(mode==='float'){box.x=o.x+dx;box.y=o.y+dy;place()}},
+  pinch:(o,k)=>{if(mode==='float'){box.w=o.w*k;box.h=o.h*k;box.x=o.x-(box.w-o.w)/2;box.y=o.y-(box.h-o.h)/2;place()}}};
+drag($('far'),{...moveBox,tap:()=>{if(mode==='full'){if($('call').classList.contains('calm'))wake();else{clearTimeout(calm);$('call').classList.add('calm')}}}});
+drag($('wait'),moveBox);
+drag($('rsz'),{start:()=>({...box}),move:(o,dx,dy)=>{box.w=Math.min(o.w+dx,innerWidth-box.x);box.h=Math.min(o.h+dy,innerHeight-box.y);place()},end:keepBox});
+$('rsz').onkeydown=e=>{const d={ArrowRight:[20,0],ArrowLeft:[-20,0],ArrowDown:[0,20],ArrowUp:[0,-20]}[e.key];if(d){e.preventDefault();box.w+=d[0];box.h+=d[1];place();keepBox()}};
+// ma propre image se place où l'on veut dans la vidéo
+let mePos=null;
+function putMe(){
+  const m=$('me');if(!mePos){m.style.left=m.style.top=m.style.right='';return}
+  const S=$('stage'),w=S.clientWidth-m.offsetWidth,h=S.clientHeight-m.offsetHeight;
+  m.style.right='auto';m.style.left=lim(mePos.x*w,0,w)+'px';m.style.top=lim(mePos.y*h,0,h)+'px';
+}
+drag($('me'),{start:()=>({x:$('me').offsetLeft,y:$('me').offsetTop}),tap:()=>{$('me').classList.toggle('lg');putMe()},
+  move:(o,dx,dy)=>{const S=$('stage'),w=S.clientWidth-$('me').offsetWidth||1,h=S.clientHeight-$('me').offsetHeight||1;mePos={x:lim((o.x+dx)/w,0,1),y:lim((o.y+dy)/h,0,1)};putMe()}});
+const meRO=new ResizeObserver(()=>putMe());meRO.observe($('stage'));
+addEventListener('resize',()=>{if(mode==='float')place()});
+
+/* ---------- Entrée ---------- */
+$('join').onclick=async()=>{
+  $('err').textContent='';
+  if(!window.isSecureContext||!navigator.mediaDevices){$('err').textContent=t('https');return}
+  if(!window.Peer){$('err').textContent=t('lib');return}
+  $('join').disabled=true;
+  mem.set(localStorage,'lang',my);mem.set(localStorage,'name',$('nm').value.trim());
+  try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}
+  ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume().catch(()=>{});
+  quiet=ac.createMediaStreamDestination().stream.getAudioTracks()[0];
+  let v,bad=false;
+  try{v=(await navigator.mediaDevices.getUserMedia({video:cams()})).getVideoTracks()[0]}
+  catch(e){bad=true;const c=document.createElement('canvas');c.width=320;c.height=240;c.getContext('2d').fillRect(0,0,320,240);v=c.captureStream(2).getVideoTracks()[0]}
+  stream=new MediaStream([v,quiet]);$('me').srcObject=stream;
+  $('lobby').hidden=true;$('call').hidden=false;
+  if(bad){noCam=true;note(t('nocam'));$('rot').disabled=true;$('cam').classList.add('off')}
+  try{history.pushState(null,'')}catch(e){}
+  addEventListener('popstate',()=>{try{history.pushState(null,'')}catch(e){}});
+  document.addEventListener('pointerdown',()=>ac.resume().catch(()=>{}));
+  connect();keep();setInterval(()=>{if(!ended)keep()},5000);awake();
+};
+let noCam=false,ac=null,ended=false,lock=null,until=0,tries=0,again=0;
+async function awake(){try{lock=await navigator.wakeLock?.request('screen')}catch(e){}}
+const cams=()=>({facingMode:face,width:{ideal:640},height:{ideal:480},frameRate:{ideal:24}});
+
+/* ---------- Liaison ---------- */
+const VERSION='9';
+let tele='',probeTxt='';
+const diag=()=>{$('diag').textContent='v'+VERSION+(host?' A':' B')+(tele?' · '+tele:'')+(probeTxt?' · '+probeTxt:'')};
+// résumé de l'état réel de la liaison : adresses trouvées, reçues, et où ça s'arrête
+async function look(c){
+  const pc=c.peerConnection;if(!pc)return;
+  try{
+    const n={l:{},r:{},p:{}};let dtls='';
+    (await pc.getStats()).forEach(x=>{
+      if(x.type==='local-candidate'||x.type==='remote-candidate'){const o=n[x.type[0]];o[x.candidateType]=(o[x.candidateType]||0)+1}
+      if(x.type==='candidate-pair')n.p[x.state]=(n.p[x.state]||0)+1;
+      if(x.type==='transport')dtls=x.dtlsState||''});
+    const f=o=>Object.entries(o).map(([k,v])=>k+v).join(' ')||'0';
+    if(conn===c){tele='ice '+pc.iceConnectionState+' · dtls '+(dtls||'-')+' · sdp '+pc.signalingState+' · ici '+f(n.l)+' · recu '+f(n.r)+' · paires '+f(n.p);diag()}
+  }catch(e){}
+}
+// recharge l'appli si une version plus récente est en ligne
+async function fresh(){
+  if(up||!/^https/.test(location.protocol))return;
+  try{const v=/const VERSION='(\w+)'/.exec(await (await fetch('/?v='+Date.now(),{cache:'no-store'})).text())?.[1];
+    if(v&&v!==VERSION&&!up&&mem.get(sessionStorage,'maj')!==v){mem.set(sessionStorage,'maj',v);location.reload()}}catch(e){}
+}
+let relay=null,relayWhy='';
+async function getRelay(){
+  if(relay||CONFIG.iceServers)return;
+  const a=new AbortController(),k=setTimeout(()=>a.abort(),12000);
+  try{const q=await fetch('/api/turn',{signal:a.signal}),l=await q.json();
+    if(q.ok&&Array.isArray(l)){const ok=l.filter(x=>x&&x.urls);if(ok.length)relay=[{urls:'stun:stun.l.google.com:19302'},...ok]}else relayWhy=String(l?.relais||q.status).slice(0,60)}catch(e){relayWhy=e.name==='AbortError'?'delai':'reseau'}
+  clearTimeout(k);
+}
+// relais arrivé en retard : on l'applique aux prochains essais
+async function lateRelay(n=0){if(relay||CONFIG.iceServers||ended||n>8)return;await new Promise(z=>setTimeout(z,4000));await getRelay();if(relay&&peer?.options)peer.options.config={iceServers:relay};else lateRelay(n+1)}
+/* ---------- Diagnostic quand la liaison échoue ---------- */
+let probing=false,probed=false;
+async function probe(){
+  if(probing||probed)return;probing=true;
+  const fr=my==='fr',ice=CONFIG.iceServers||relay,got=new Set(),errs=new Set();
+  if(ice){
+    let pc;
+    try{
+      pc=new RTCPeerConnection({iceServers:ice,iceTransportPolicy:'relay'});pc.createDataChannel('t');
+      await new Promise(async z=>{
+        setTimeout(z,12000);
+        pc.onicecandidate=e=>{if(!e.candidate)return z();if(/ typ relay/.test(e.candidate.candidate))got.add(e.candidate.relayProtocol||'ok')};
+        pc.onicecandidateerror=e=>{if(/^turn/.test(e.url||''))errs.add(e.errorCode)};
+        await pc.setLocalDescription(await pc.createOffer());
+      });
+    }catch(e){errs.add(e.name)}
+    try{pc.close()}catch(e){}
+  }
+  const net=navigator.connection?.type||'?';
+  probeTxt=(fr?'relais chargé ':'relay loaded ')+(ice?(fr?'oui':'yes'):(fr?'non':'no')+' ('+(relayWhy||'?')+')')
+    +' · '+(fr?'joignable ':'reachable ')+(got.size?(fr?'oui':'yes')+' ('+[...got].join(' ')+')':(fr?'non':'no'))+(errs.size?' · code '+[...errs].join(' '):'')+' · '+net;diag();
+  probing=false;probed=!!ice;
+}
+async function connect(){
+  if(host&&!id)id=past?.id||newId();
+  status(host?'wait':'link');
+  await getRelay();if(ended)return;lateRelay();
+  const ice=CONFIG.iceServers||relay,o=ice?{config:{iceServers:ice}}:{};
+  peer=host?new Peer(id,o):new Peer(o);
+  peer.on('open',()=>{tries=0;if(!host&&!conn){until=Date.now()+600000;dial()}});
+  peer.on('connection',c=>{if(!host)return c.close();if(partner&&partner!==c.peer&&up){c.on('open',()=>{c.send({k:'busy'});setTimeout(()=>c.close(),500)});return}partner=c.peer;wire(c);setTimeout(()=>{if(!up&&conn===c&&!ended){$('st').textContent=t('net');probe()}},35000)});
+  peer.on('call',c=>{if(!host||(partner&&partner!==c.peer&&up))return c.close();partner=c.peer;media(c);c.answer(stream)});
+  peer.on('disconnected',()=>setTimeout(()=>{if(peer&&!peer.destroyed)peer.reconnect()},1500));
+  peer.on('error',e=>{if(e.type==='unavailable-id'){const p=peer;p.destroy();if(++tries>40){id='';past=null;tries=0;note(t('nolink'))}setTimeout(()=>{if(peer===p&&!ended)connect()},3000)}
+    else if(!host&&!up){why=e.type==='peer-unavailable'?'away':/network|server|socket/.test(e.type)?'srv':why;retry()}});
+}
+let why='';
+function retry(){
+  clearTimeout(again);
+  if(Date.now()<until){status(why||'link');again=setTimeout(()=>{if(up||ended)return;if(peer.disconnected&&!peer.destroyed)peer.reconnect();dial()},4000)}
+  else status('nolink',true);
+}
+function dial(){
+  status(why||'link');lastTry=Date.now();const mark=lastTry;
+  try{conn?.close();call?.close()}catch(e){}
+  wire(peer.connect(id,{reliable:true}));media(peer.call(id,stream));
+  setTimeout(()=>{if(!up&&lastTry===mark){why=!peer.open?'srv':conn?.hit?.()?'net':'away';retry();if(why==='net')probe()}},35000);
+}
+$('again').onclick=()=>{until=Date.now()+600000;if(peer.disconnected)peer.reconnect();dial()};
+function media(c){call=c;c.on('stream',s=>{if(call===c){$('far').srcObject=s;$('far').play().catch(()=>{});sendTracks()}})}
+function wire(c){
+  conn=c;let tried=false;c.hit=()=>tried;tele='';diag();const eye=setInterval(()=>{if(up||conn!==c||ended)clearInterval(eye);else look(c)},1500);c.on('open',()=>look(c));
+  c.on('iceStateChanged',x=>{if(x==='checking')tried=true;if(x==='failed'&&conn===c&&!up&&!ended){if(host){$('st').textContent=t('net')}else{lastTry=0;why='net';retry()}probe()}});
+  c.on('open',()=>{if(conn!==c)return;up=true;why='';seen=Date.now();c.send({k:'hello',name:$('nm').value.trim().slice(0,40),lang:my});status('');recUi()});
+  c.on('data',d=>{if(conn===c&&d&&typeof d==='object'){seen=Date.now();got(d)}});
+  c.on('close',()=>{if(conn===c)lost()});
+}
+function lost(){
+  if(!up)return;up=false;partner=null;recAsk=recOther=false;$('askrec').hidden=true;recStop();recUi();incoming.clear();$('far').srcObject=null;$('cap').hidden=true;
+  if(host){status('wait');note(t('gone'))}else{until=Date.now()+600000;retry()}
+}
+setInterval(()=>{if(!up)return;try{conn.send({k:'ping'})}catch(e){}if(Date.now()-seen>45000){const c=conn;lost();try{c.close()}catch(e){}}},5000);
+document.addEventListener('visibilitychange',()=>{seen=Date.now();if(!document.hidden&&!ended)fresh();if(document.hidden||!peer||ended)return;awake();if(peer.disconnected&&!peer.destroyed)peer.reconnect()});
+function sendTracks(){const p=call?.peerConnection;if(!p)return;for(const s of p.getSenders()){if(s.track?.kind==='video')s.replaceTrack(stream.getVideoTracks()[0]);if(s.track?.kind==='audio')s.replaceTrack(rawT||quiet)}}
+
+function got(d){
+  if(d.k==='hello'){other={name:String(d.name||'').slice(0,40),lang:L[d.lang]?d.lang:'en'};note((other.name||'●')+' · '+L[other.lang][0]);phrases()}
+  else if(d.k==='busy'){up=false;until=0;lastTry=0;status('busy');conn=null}
+  else if(d.k==='msg')hear(d);
+  else if(d.k==='rec')recMsg(d.v);
+  else if(d.k==='file'||d.k==='chunk'||d.k==='end')recv(d);
+}
+
+/* ---------- Traduction ---------- */
+function parts(s){
+  const size=x=>new TextEncoder().encode(x).length,out=[];let b='';
+  for(const w of s.match(/[^.!?。！？\n]+[.!?。！？\n]*|[.!?。！？\n]+/g)||[s]){
+    if(size(b+w)<=450){b+=w;continue}
+    if(b)out.push(b);b='';
+    for(const c of w.match(/\S+\s*|\s+/gu)||[])for(const x of size(c)>450?[...c]:[c]){if(size(b+x)>450){out.push(b);b=''}b+=x}
+  }
+  if(b.trim())out.push(b);return out;
+}
+async function translate(s,a,b){
+  if(a===b)return s;
+  const code=x=>x==='zh'?'zh-CN':x,out=[];
+  for(const q of parts(s)){
+    const u=new URLSearchParams({q:q.trim(),langpair:code(a)+'|'+code(b)});if(CONFIG.email)u.set('de',CONFIG.email);
+    const ac=new AbortController(),k=setTimeout(()=>ac.abort(),12000);
+    try{
+      const r=await fetch('https://api.mymemory.translated.net/get?'+u,{signal:ac.signal}),j=await r.json(),x=j?.responseData?.translatedText;
+      if(!r.ok||Number(j.responseStatus)!==200||!x||/MYMEMORY WARNING/i.test(x))throw 0;
+      out.push(new DOMParser().parseFromString(x.replace(/</g,'&lt;'),'text/html').body.textContent);
+    }finally{clearTimeout(k)}
+  }
+  return out.join(' ');
+}
+let chain=Promise.resolve();
+const mine=new Map(),theirs=new Map();
+function say(s,ready='',mid=''){
+  s=s.trim();if(!s)return;
+  let m=mine.get(mid);
+  if(!m){mid=crypto.randomUUID();const d=row(true),o=document.createElement('b'),n=document.createElement('small');o.dir=n.dir='auto';m={o,n,v:0};mine.set(mid,m);d.append(o,n,act('fix',()=>fix(mid)))}
+  const v=++m.v,edit=v>1;m.o.textContent=s;m.n.textContent='…';down();
+  chain=chain.then(async()=>{
+    if(m.v!==v)return;
+    const to=other.lang||my;let out=ready;
+    if(!out)try{out=await translate(s,my,to)}catch(e){}
+    if(m.v!==v)return;
+    m.n.textContent=out===s?'':out||t('notr');recCap={who:$('nm').value.trim(),a:s,b:m.n.textContent,t:Date.now()};
+    try{if(!up)throw 0;conn.send({k:'msg',id:mid,v,src:s,out,from:my,to})}catch(e){m.n.textContent=t('gone')}
+    if(!edit)down();
+  });
+}
+function fix(mid){
+  const off=fixing===mid;fixing=off?null:mid;
+  if(on){setOn(false);live='';rec?.abort()}
+  $('tx').value=off?'':mine.get(mid).o.textContent;texts();if(!off)$('tx').focus();
+}
+async function hear(m){
+  const src=String(m.src||'').slice(0,4000),from=L[m.from]?m.from:other.lang,v=Number(m.v)||1;let out=m.to===my?String(m.out||'').slice(0,6000):'';
+  if(!src)return;
+  const key=String(m.id||'').slice(0,60);let h=theirs.get(key);
+  if(!h){const d=row(false),o=document.createElement('b'),n=document.createElement('small');o.dir=n.dir='auto';h={o,n,s:null,d};d.append(o,n,act('hearit',()=>{if(h.s){queue=[h.s];if(talking)speechSynthesis.cancel();else play()}}));theirs.set(key,h);down()}
+  h.v=v;const {o,n}=h;o.textContent=out||'…';n.textContent=out===src?'':src;
+  let ok=!!out;
+  if(!out){try{out=await translate(src,from,my);ok=true}catch(e){out=src;n.textContent=t('notr')}if(h.v!==v)return;o.textContent=out}
+  h.s=[out,ok?my:from];
+  recCap={who:other.name,a:out,b:n.textContent,t:Date.now()};$('cap').textContent=out;$('cap').hidden=false;clearTimeout(hear.k);hear.k=setTimeout(()=>$('cap').hidden=true,9000+out.length*50);
+  queue.push(h.s);play();if(v===1)down();
+}
+
+/* ---------- Voix ---------- */
+let on=false,rec=null,live='',queue=[],talking=false;
+function play(){
+  if(talking||!queue.length||(rec&&live)||!window.speechSynthesis)return;
+  const [s,l]=queue.shift();talking=true;if(rec)rec.abort();
+  const u=new SpeechSynthesisUtterance(s);u.lang=L[l][1];u.rate=slow?.7:1;
+  const v=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-').toLowerCase().startsWith(l));if(v)u.voice=v;
+  let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(k);talking=false;if(queue.length)play();else if(on)setTimeout(listen,250)};
+  const k=setTimeout(fin,4000+s.length*(slow?220:130));
+  u.onend=u.onerror=fin;play.u=u;speechSynthesis.speak(u);
+}
+function listen(){
+  if(!on||rec||talking)return;
+  const r=new SR();rec=r;live='';r.lang=L[my][1];r.interimResults=true;r.continuous=false;
+  r.onresult=e=>{live=[...e.results].map(x=>x[0].transcript).join('').trim();$('tx').value=live};
+  r.onerror=e=>{if(/not-allowed|audio-capture|language-not/.test(e.error)){setOn(false);note(t('nomic'))}};
+  r.onend=()=>{rec=null;const s=live;live='';if(s){$('tx').value='';say(s)}play();if(on&&!talking)setTimeout(listen,250)};
+  try{r.start()}catch(e){rec=null;setOn(false);note(t('nomic'))}
+}
+function setOn(x){on=x;$('talk').classList.toggle('on',x);$('talk').setAttribute('aria-pressed',x);texts()}
+$('talk').onclick=()=>{
+  if(on){setOn(false);rec?.stop();return}
+  if(!SR){note(t('nomic'));return}
+  fixing=null;rawOff();setOn(true);listen();
+};
+function rawOff(){if(rawT){rawT.stop();rawT=null;sendTracks()}$('raw').classList.remove('on');$('raw').setAttribute('aria-pressed',false)}
+$('raw').onclick=async()=>{
+  if(rawT)return rawOff();
+  if(on){setOn(false);rec?.stop()}
+  try{rawT=(await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})).getAudioTracks()[0];sendTracks();$('raw').classList.add('on');$('raw').setAttribute('aria-pressed',true)}catch(e){note(t('nomic'))}
+};
+
+/* ---------- Caméra ---------- */
+$('cam').onclick=async()=>{
+  if(noCam){try{const v=(await navigator.mediaDevices.getUserMedia({video:cams()})).getVideoTracks()[0];stream.getVideoTracks()[0].stop();stream=new MediaStream([v,quiet]);$('me').srcObject=stream;noCam=false;sendTracks();$('rot').disabled=false;$('cam').classList.remove('off')}catch(e){note(t('nocam'))}return}
+  const v=stream.getVideoTracks()[0];v.enabled=!v.enabled;$('cam').classList.toggle('off',!v.enabled)};
+$('rot').onclick=async()=>{
+  $('rot').disabled=true;const old=stream.getVideoTracks()[0],was=face;face=face==='user'?'environment':'user';
+  old.stop();
+  const take=async()=>(await navigator.mediaDevices.getUserMedia({video:cams()})).getVideoTracks()[0];
+  let v=null;try{v=await take()}catch(e){face=was;try{v=await take()}catch(e){}}
+  if(v){v.enabled=old.enabled;stream=new MediaStream([v,quiet]);$('me').srcObject=stream;$('me').classList.toggle('mir',face==='user');sendTracks()}else note(t('nocam'));
+  $('rot').disabled=false;
+};
+
+/* ---------- Enregistrement, avec l'accord de l'autre ---------- */
+let recd=null,recAsk=false,recOther=false,recCap=null,recT0=0;
+const tell=v=>{try{conn.send({k:'rec',v})}catch(e){}};
+function recUi(){
+  $('recb').hidden=!up;$('recb').disabled=recAsk||recOther;$('recb').classList.toggle('on',!!recd);
+  const l=t(recd?'recstop':'rec');$('recb').title=l;$('recb').setAttribute('aria-label',l);
+  $('recl').hidden=!(recd||recOther);$('recl').title=t('recstop');
+  const n=Math.floor((Date.now()-recT0)/1000);$('recl').textContent='● '+t('recon')+' '+Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+}
+setInterval(()=>{if(recd||recOther)recUi()},1000);
+$('recb').onclick=()=>{
+  if(recd){recStop();return}
+  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){note(t('recbad'));return}
+  recAsk=true;tell('ask');note(t('recwait'));recUi();
+  const mark=recAsk={};setTimeout(()=>{if(recAsk===mark){recAsk=false;tell('cancel');note(t('recno'));recUi()}},60000);
+};
+$('recl').onclick=()=>{if(recd)recStop();else tell('stop')};
+$('asky').onclick=()=>{$('askrec').hidden=true;tell('yes')};
+$('askn').onclick=()=>{$('askrec').hidden=true;tell('no')};
+function recMsg(v){
+  if(v==='ask'){if(recd||recAsk)return tell('no');$('askt').textContent=(other.name||'●')+' '+t('recask');$('asky').textContent=t('yes');$('askn').textContent=t('no');$('askrec').hidden=false}
+  else if(v==='cancel')$('askrec').hidden=true;
+  else if(v==='yes'&&recAsk){recAsk=false;recStart()}
+  else if(v==='no'&&recAsk){recAsk=false;note(t('recno'))}
+  else if(v==='on'){recOther=true;recT0=Date.now()}
+  else if(v==='off')recOther=false;
+  else if(v==='stop')recStop();
+  recUi();
+}
+function wrap(g,s,w,max){
+  const out=[];let b='';
+  for(const x of s.match(/\S+\s*/g)||[])for(const y of g.measureText(x).width>w?[...x]:[x]){if(g.measureText(b+y).width>w&&b){out.push(b.trim());b=''}b+=y}
+  if(b.trim())out.push(b.trim());
+  if(out.length>max){out.length=max;out[max-1]+='…'}return out;
+}
+function recStart(){
+  const far=$('far'),me=$('me'),tall=(far.videoHeight||640)>(far.videoWidth||480),W=tall?720:960,H=tall?960:720;
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  const draw=()=>{
+    g.fillStyle='#12246b';g.fillRect(0,0,W,H);
+    if(far.videoWidth){const k=Math.min(W/far.videoWidth,H/far.videoHeight),w=far.videoWidth*k,h=far.videoHeight*k;g.drawImage(far,(W-w)/2,(H-h)/2,w,h)}
+    if(me.videoWidth){const w=W*.24,h=w*me.videoHeight/me.videoWidth;g.drawImage(me,W-w-16,16,w,h);g.strokeStyle='#fff';g.lineWidth=3;g.strokeRect(W-w-16,16,w,h)}
+    if(recCap&&Date.now()-recCap.t<8000+recCap.a.length*60){
+      g.font='700 30px system-ui,sans-serif';const a=wrap(g,(recCap.who?recCap.who+' : ':'')+recCap.a,W-72,4);
+      g.font='500 24px system-ui,sans-serif';const b=wrap(g,recCap.b||'',W-72,3),h=a.length*38+b.length*31+24;let y=H-h-16;
+      g.fillStyle='rgba(0,0,0,.72)';g.fillRect(16,y,W-32,h);g.textAlign='center';g.textBaseline='top';y+=12;
+      g.fillStyle='#fff';g.font='700 30px system-ui,sans-serif';for(const l of a){g.fillText(l,W/2,y);y+=38}
+      g.fillStyle='#fff';g.font='500 24px system-ui,sans-serif';for(const l of b){g.fillText(l,W/2,y);y+=31}
+    }
+  };
+  try{
+    draw();
+    const out=ac.createMediaStreamDestination(),src=[];ac.resume().catch(()=>{});
+    const add=tr=>{const n=ac.createMediaStreamSource(new MediaStream([tr]));n.connect(out);src.push(n);return n};
+    const ft=far.srcObject?.getAudioTracks()[0];if(ft)add(ft);
+    let mine=null,node=null;
+    const st=c.captureStream(20);st.addTrack(out.stream.getAudioTracks()[0]);
+    const mime=['video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/webm;codecs=vp8,opus','video/webm','video/mp4'].find(m=>MediaRecorder.isTypeSupported(m))||'';
+    const R=new MediaRecorder(st,{...(mime&&{mimeType:mime}),videoBitsPerSecond:1300000}),b=[];
+    const tick=setInterval(()=>{draw();if(rawT!==mine){node?.disconnect();node=null;mine=rawT;if(mine)node=add(mine)}},50);
+    const max=setTimeout(()=>recStop(),30*60e3);
+    let fin;const done=new Promise(r=>fin=r);
+    R.ondataavailable=e=>{if(e.data.size)b.push(e.data)};
+    R.onerror=()=>recStop();
+    R.onstop=()=>{clearInterval(tick);clearTimeout(max);src.forEach(n=>n.disconnect());st.getTracks().forEach(x=>x.stop());
+      const type=(R.mimeType||mime||'video/webm').split(';')[0],d=new Date(),z=n=>String(n).padStart(2,'0');
+      if(b.length){show(row(true),new Blob(b,{type}),`appel-${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}-${z(d.getHours())}h${z(d.getMinutes())}.${type.includes('mp4')?'mp4':'webm'}`,true);note(t('recok'))}fin()};
+    R.start(2000);recd={R,done};recT0=Date.now();tell('on');
+  }catch(e){recd=null;note(t('recbad'))}
+}
+function recStop(){if(!recd)return Promise.resolve();const x=recd;recd=null;tell('off');try{if(x.R.state!=='inactive')x.R.stop()}catch(e){}recUi();return x.done}
+
+/* ---------- Photos et vidéos ---------- */
+const okType=m=>/^(image|video)\//.test(m)&&!/svg/.test(m);
+function show(d,blob,name,auto){
+  const url=URL.createObjectURL(blob),vid=blob.type.startsWith('video/'),e=document.createElement(vid?'video':'img');
+  if(vid){e.controls=true;e.playsInline=true}else e.alt=name;e.src=url;e.onloadeddata=e.onload=down;
+  const a=document.createElement('a');a.href=url;a.download=name;a.textContent=t('save');d.replaceChildren(e,a);down();if(auto)a.click();
+}
+let sending=Promise.resolve();
+$('clip').onclick=()=>$('file').click();
+$('file').onchange=()=>{const f=$('file').files[0];$('file').value='';if(!f)return;
+  if(f.size>MAX||!okType(f.type)){note(t('big'));return}
+  const d=row(true);d.textContent='0 %';down();sending=sending.then(()=>push(f,d))};
+async function push(f,d){
+  const c=conn,fid=crypto.randomUUID();
+  try{
+    if(!up)throw 0;
+    c.send({k:'file',id:fid,name:f.name,mime:f.type,size:f.size});
+    for(let p=0;p<f.size;p+=65536){
+      const buf=await f.slice(p,p+65536).arrayBuffer();
+      while(up&&conn===c&&((c.dataChannel?.bufferedAmount||0)>1e6||(c.bufferSize||0)>40))await new Promise(r=>setTimeout(r,30));
+      if(!up||conn!==c)throw 0;
+      c.send({k:'chunk',id:fid,buf});d.textContent=Math.round(Math.min(1,(p+65536)/f.size)*100)+' %';
+    }
+    c.send({k:'end',id:fid});show(d,f,f.name);
+  }catch(e){d.textContent=t('gone')}
+}
+const incoming=new Map();
+function recv(m){
+  if(m.k==='file'){if(!okType(String(m.mime))||!(m.size>0&&m.size<=MAX)||incoming.size>3)return;const d=row(false);d.textContent='0 %';incoming.set(m.id,{name:String(m.name||'fichier').slice(0,120),mime:String(m.mime),size:m.size,n:0,b:[],d});down();return}
+  const f=incoming.get(m.id);if(!f)return;
+  if(m.k==='chunk'){f.n+=m.buf.byteLength;if(f.n>f.size){incoming.delete(m.id);f.d.remove();return}f.b.push(m.buf);f.d.textContent=Math.round(f.n/f.size*100)+' %'}
+  else{incoming.delete(m.id);if(f.n===f.size)show(f.d,new Blob(f.b,{type:f.mime}),f.name);else f.d.remove()}
+}
+
+$('form').onsubmit=e=>{e.preventDefault();const s=$('tx').value,f=fixing;if(!s.trim())return;$('tx').value='';fixing=null;texts();say(s,'',f||'')};
+$('share').onclick=()=>invite(id,()=>$('share').textContent=t('copied'),note);
+$('bye').onclick=async()=>{
+  if(recd&&!ended){ // on garde la page ouverte pour pouvoir récupérer la vidéo
+    ended=true;setOn(false);mem.set(localStorage,'active','');await recStop();up=false;recUi();status('gone');
+    try{conn?.close()}catch(e){}peer?.destroy();rawOff();$('talk').disabled=$('raw').disabled=$('clip').disabled=$('snd').disabled=$('cam').disabled=$('rot').disabled=true;
+    stream.getTracks().forEach(x=>x.stop());setMode('');down();return}
+  ended=true;setOn(false);try{conn?.close()}catch(e){}peer?.destroy();stream.getTracks().forEach(x=>x.stop());rawT?.stop();mem.set(localStorage,'active','');location.replace(location.href.split('#')[0])};
+
+$('lg').innerHTML=Object.entries(L).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+$('ver').textContent='Version '+VERSION;fresh();$('lg').value=my;$('lg').onchange=()=>{my=$('lg').value;texts()};$('nm').value=mem.get(localStorage,'name')||'';
+/* ---------- Installation ---------- */
+let ask=null;const alone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('inst').hidden=false});
+addEventListener('appinstalled',()=>{$('inst').hidden=true});
+$('inst').onclick=async()=>{const a=ask;if(!a)return;ask=null;$('inst').hidden=true;try{await a.prompt()}catch(e){}};
+$('instios').hidden=alone||!(/iPhone|iPad/.test(navigator.userAgent));
+if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+addEventListener('hashchange',()=>location.reload());
+texts();
+if(past&&Date.now()-past.t<15*60e3)$('join').click();
+}
+</script>
+</body>
+</html>
