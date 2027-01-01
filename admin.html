@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>RMUSS Administration</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/icon-192.png">
+<style>
+:root{color-scheme:light;--blue:#1d3fb8;--deep:#12246b;--or:#c2410c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#14182b;font:500 16px/1.45 system-ui,sans-serif}
+[hidden]{display:none!important}
+header{background:var(--blue);color:#fff;padding:14px max(16px,4vw);display:flex;align-items:center;gap:12px}
+header img{width:40px;height:40px;border-radius:10px;border:2px solid #fff}header b{flex:1;font-size:18px}
+main{max-width:900px;margin:auto;padding:20px 16px 60px;display:grid;gap:34px}
+h1{font-size:30px;line-height:1.1;margin:0}h2{font-size:23px;line-height:1.2;margin:0 0 10px}p{margin:0 0 10px}
+button,.b{font:inherit;font-weight:700;border:0;border-radius:12px;min-height:44px;padding:0 16px;background:var(--blue);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.or{background:var(--or)}button.lt{background:#e9ecf8;color:#14182b}button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+label{display:grid;gap:4px;font-weight:700;font-size:15px}
+input,textarea{font:inherit;font-size:16px;width:100%;min-height:46px;border:2px solid #7c84a3;border-radius:12px;padding:8px 12px;background:#fff;color:#14182b}
+#login{max-width:420px;margin:8vh auto;display:grid;gap:14px}
+#err{color:#b00020;font-weight:700}
+#nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--deep);color:#fff;border-radius:18px;padding:18px 12px;text-align:center}
+#nums b{display:block;font-size:clamp(26px,8vw,42px);line-height:1.1}#nums span{font-size:14px}
+#bars{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:130px;margin-top:18px}
+#bars div{display:grid;align-content:end;gap:3px;height:100%;text-align:center;font-size:13px}#bars i{display:block;background:var(--blue);border-radius:5px 5px 0 0;min-height:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.it{border-top:1px solid #cfd4e6;padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}
+.it p{margin:2px 0;overflow-wrap:anywhere;white-space:pre-wrap}.it small{font-size:14px;color:#4a5170}
+.ok{color:#0a6b3a}.ko{color:#b00020}
+form.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end;margin-bottom:12px}
+.info{background:#eef1fc;border-radius:14px;padding:12px 14px}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:420px;margin:auto;background:#14182b;color:#fff;border-radius:14px;padding:12px 16px;text-align:center}
+</style>
+</head>
+<body>
+<header><img alt="" src="/icon-192.png"><b>RMUSS Administration</b><button id="out" hidden>Quitter</button></header>
+<form id="login"><h1>Espace réservé</h1><label>Mot de passe<input id="mdp" type="password" autocomplete="current-password" required></label><button>Entrer</button><p id="err" role="alert"></p></form>
+<main id="app" hidden>
+<section><h2>Activité des 30 derniers jours</h2><div id="nums"></div><div id="bars" role="img" aria-label="Appels par jour, 14 derniers jours"></div><p><small>Appels réussis par jour, sur 14 jours.</small></p></section>
+<section><h2 id="avisT">Avis des testeurs</h2><div id="avis"></div></section>
+<section><h2>Message aux utilisateurs</h2><p>Il s'affiche sur l'accueil de l'appli, par exemple pour annoncer une nouveauté ou une panne.</p>
+<form id="fa"><textarea id="ann" rows="3" maxlength="500" aria-label="Message"></textarea><div class="row" style="margin-top:8px"><button>Publier</button><button type="button" class="lt" id="annx">Retirer</button></div></form></section>
+<section><h2>Abonnés et paiements</h2><p class="info">C'est un registre : il t'aide à noter qui a payé et jusqu'à quand. Pour l'instant, il ne reçoit pas d'argent et ne bloque aucun accès.</p><p id="sum"></p>
+<form id="fb" class="g"><label>Nom<input id="bn" maxlength="60" required></label><label>Téléphone ou e-mail<input id="bc" maxlength="60"></label><label>Montant (FCFA)<input id="bm" type="number" min="0" step="1" inputmode="numeric" required></label><label>Payé le<input id="bp" type="date" required></label><label>Valable jusqu'au<input id="bf" type="date" required></label><div class="row"><button id="bs">Ajouter</button><button type="button" class="lt" id="bx" hidden>Annuler</button></div></form><div id="ab"></div></section>
+<section><h2>Mises à jour</h2><p id="ver">Version en ligne : …</p><div class="row"><a class="b" href="https://github.com/Mussbak/RMUSS-INTERPRETE/upload/main" target="_blank" rel="noopener">Envoyer un fichier</a><a class="b" href="https://vercel.com/rmuss-interprete/rmuss-appel-video/deployments" target="_blank" rel="noopener">Voir les mises en ligne</a></div></section>
+</main>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i);let D=null,edit='',tm;
+const E={mdp:'Mot de passe incorrect.',trop:'Trop de tentatives. Attends 15 minutes.',base:"La base de données n'est pas encore reliée dans Vercel, ou ne répond pas.",motdepasse:'Dans Vercel, ajoute ADMIN_PASSWORD avec au moins 12 caractères, puis relance la mise en ligne.',donnee:'Vérifie les champs : la date de fin doit suivre la date de paiement.'};
+const say=s=>{$('toast').textContent=s;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,4500)};
+async function api(a,body){
+  let r,j;try{r=await fetch('/api/app?a='+a,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{});j=await r.json()}catch(e){throw Error('Pas de connexion, ou le programme api/app.js manque.')}
+  if(!r.ok){if(j.erreur==='connexion')show(false);throw Object.assign(Error(E[j.erreur]||(j.erreur==='connexion'?'':'Erreur : '+j.erreur)),{code:j.erreur})}return j}
+const show=x=>{$('app').hidden=$('out').hidden=!x;$('login').hidden=x};
+const el=(t,s,c)=>{const e=document.createElement(t);if(s!=null)e.textContent=s;if(c)e.className=c;return e};
+const loc=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const fr=s=>s.split('-').reverse().join('/');
+function sure(f){const b=el('button','Supprimer','lt');b.type='button';b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmer ?';setTimeout(()=>{delete b.dataset.ok;b.textContent='Supprimer'},4000);return}f()};return b}
+function draw(){
+  const s=k=>D.jours.reduce((a,j)=>a+(+j[k]||0),0);
+  $('nums').replaceChildren(...[['visites','ouvertures'],['appels','appels'],['minutes','minutes']].map(([k,l])=>{const d=el('div');d.append(el('b',s(k).toLocaleString('fr-FR')),el('span',l));return d}));
+  const J=D.jours.slice(-14),mx=Math.max(1,...J.map(j=>+j.appels||0));
+  $('bars').replaceChildren(...J.map(j=>{const d=el('div'),i=el('i'),n=+j.appels||0;i.style.height=n/mx*80+'px';d.append(el('span',n||''),i,el('span',j.d.slice(8)));return d}));
+  const N=D.avis.filter(a=>a.note);$('avisT').textContent='Avis des testeurs ('+D.avis.length+')'+(N.length?' · '+(N.reduce((a,x)=>a+x.note,0)/N.length).toFixed(1).replace('.',',')+' / 5':'');
+  $('avis').replaceChildren(...(D.avis.length?D.avis.map(a=>{const d=el('div',null,'it'),t=el('div');t.append(el('b',(a.nom||'Sans nom')+(a.note?' · '+'★'.repeat(a.note)+'☆'.repeat(5-a.note):'')),el('p',a.texte),el('small',new Date(a.t).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'})+' · '+a.langue+' · v'+a.v));d.append(t,sure(()=>act('effacer',{quoi:'avis',id:a.id},'Avis supprimé')));return d}):[el('p',"Aucun avis pour l'instant.")]));
+  if(document.activeElement!==$('ann'))$('ann').value=D.annonce;
+  const now=loc(),A=[...D.abonnes].sort((x,y)=>x.fin<y.fin?1:-1);
+  $('sum').textContent=A.filter(x=>x.fin>=now).length+' actif(s) · '+A.filter(x=>x.paye.slice(0,7)===now.slice(0,7)).reduce((a,x)=>a+x.montant,0).toLocaleString('fr-FR')+' FCFA notés ce mois-ci';
+  $('ab').replaceChildren(...A.map(x=>{const d=el('div',null,'it'),t=el('div'),on=x.fin>=now,r=el('div',null,'row'),e=el('button','Modifier','lt');
+    t.append(el('b',x.nom),el('p',x.contact),el('small',x.montant.toLocaleString('fr-FR')+' FCFA, payé le '+fr(x.paye)+' · '),el('small',(on?"actif jusqu'au ":'terminé le ')+fr(x.fin),on?'ok':'ko'));
+    e.type='button';e.onclick=()=>{edit=x.id;$('bn').value=x.nom;$('bc').value=x.contact;$('bm').value=x.montant;$('bp').value=x.paye;$('bf').value=x.fin;$('bs').textContent='Enregistrer';$('bx').hidden=false;$('bn').focus()};
+    r.append(e,sure(()=>act('effacer',{quoi:'abonnes',id:x.id},'Ligne supprimée')));d.append(t,r);return d}));
+}
+async function load(){D=await api('tout');show(true);draw()}
+async function act(a,b,ok){try{await api(a,b);await load();say(ok);return true}catch(e){if(e.message)say(e.message)}}
+function blank(){edit='';$('fb').reset();const d=new Date();$('bp').value=loc(d);d.setDate(d.getDate()+30);$('bf').value=loc(d);$('bs').textContent='Ajouter';$('bx').hidden=true}
+$('login').onsubmit=async e=>{e.preventDefault();$('err').textContent='';try{await api('entrer',{mdp:$('mdp').value.trim()});$('mdp').value='';await load()}catch(x){$('err').textContent=x.message||'Connexion impossible.'}};
+$('out').onclick=async()=>{try{await api('sortir',{})}catch(e){}D=null;location.reload()};
+$('fa').onsubmit=e=>{e.preventDefault();$('ann').blur();act('publier',{texte:$('ann').value},'Message publié')};
+$('annx').onclick=()=>act('publier',{texte:''},'Message retiré');
+$('fb').onsubmit=async e=>{e.preventDefault();if(await act('abonne',{id:edit,nom:$('bn').value,contact:$('bc').value,montant:$('bm').value,paye:$('bp').value,fin:$('bf').value},'Enregistré'))blank()};
+$('bx').onclick=blank;blank();
+fetch('/?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>$('ver').textContent='Version en ligne : '+(/const VERSION='(\w+)'/.exec(t)?.[1]||'?')).catch(()=>{});
+load().catch(e=>{if(e.message)$('err').textContent=e.message});
+}
+</script>
+</body>
+</html>
